@@ -4923,6 +4923,52 @@ typedef cl_bitfield         cl_device_scheduling_controls_capabilities_img;
 #endif /* defined(CL_ENABLE_BETA_EXTENSIONS) */
 
 /***************************************************************
+* cl_intel_concurrent_dispatch
+***************************************************************/
+#define cl_intel_concurrent_dispatch 1
+#define CL_INTEL_CONCURRENT_DISPATCH_EXTENSION_NAME \
+    "cl_intel_concurrent_dispatch"
+
+
+#define CL_INTEL_CONCURRENT_DISPATCH_EXTENSION_VERSION CL_MAKE_VERSION(1, 0, 0)
+
+/* Types */
+typedef cl_uint             cl_kernel_exec_info_dispatch_type_intel;
+
+/* cl_kernel_exec_info_dispatch_type_intel */
+#define CL_KERNEL_EXEC_INFO_DISPATCH_TYPE_DEFAULT_INTEL     0
+#define CL_KERNEL_EXEC_INFO_DISPATCH_TYPE_CONCURRENT_INTEL  1
+
+/* cl_kernel_exec_info  */
+#define CL_KERNEL_EXEC_INFO_DISPATCH_TYPE_INTEL             0x4257
+
+
+typedef cl_int CL_API_CALL
+clGetKernelMaxConcurrentWorkGroupCountINTEL_t(
+    cl_command_queue command_queue,
+    cl_kernel kernel,
+    cl_uint work_dim,
+    const size_t* global_work_offset,
+    const size_t* local_work_size,
+    size_t* max_work_group_count);
+
+typedef clGetKernelMaxConcurrentWorkGroupCountINTEL_t *
+clGetKernelMaxConcurrentWorkGroupCountINTEL_fn ;
+
+#if !defined(CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES)
+
+extern CL_API_ENTRY cl_int CL_API_CALL
+clGetKernelMaxConcurrentWorkGroupCountINTEL(
+    cl_command_queue command_queue,
+    cl_kernel kernel,
+    cl_uint work_dim,
+    const size_t* global_work_offset,
+    const size_t* local_work_size,
+    size_t* max_work_group_count) ;
+
+#endif /* !defined(CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES) */
+
+/***************************************************************
 * cl_intel_kernel_allocations_info
 ***************************************************************/
 #define cl_intel_kernel_allocations_info 1
